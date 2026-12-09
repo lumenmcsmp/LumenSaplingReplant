@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "lumensaplingreplant",
+  "version": "${version}",
+  "name": "LumenSaplingReplant",
+  "description": "Register a spot and its sapling comes back by itself after you chop the tree. No player or bot needed. Server-side only.\n\nReport issues to: https://github.com/lumenmcsmp/LumenSaplingReplant/issues",
+  "authors": [
+    "LumenMC"
+  ],
+  "contact": {
+    "homepage": "https://github.com/lumenmcsmp/LumenSaplingReplant",
+    "sources": "https://github.com/lumenmcsmp/LumenSaplingReplant",
+    "issues": "https://github.com/lumenmcsmp/LumenSaplingReplant/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.lumenmc.saplingreplant.SaplingReplant"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "~26.3-",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "icon": "assets/lumensaplingreplant/icon.png"
+}

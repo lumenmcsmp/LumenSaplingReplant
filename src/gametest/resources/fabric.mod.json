@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "lumensaplingreplant-gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.lumenmc.saplingreplant.gametest.ServerTest"]
+  },
+  "depends": {"lumensaplingreplant": "*"}
+}
