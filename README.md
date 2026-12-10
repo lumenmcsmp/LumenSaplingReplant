@@ -13,14 +13,14 @@ Register the coordinates where you planted a sapling. When the tree grows and yo
 ## Commands (op, permission level 2; `/lumensaplingreplant` is an alias)
 | Command | What it does |
 | --- | --- |
-| `/saplingreplant add` | Registers the sapling you are looking at |
-| `/saplingreplant add <x y z> [sapling]` | Registers coordinates. The type is read from the block there, or given (`minecraft:oak_sapling`) |
-| `/saplingreplant list [page]` | Lists spots with their status; each line has a clickable `[x]` to remove it |
-| `/saplingreplant remove <number>` | Removes by list number, no aiming needed |
-| `/saplingreplant remove pos <x y z>` | Removes by coordinates (current dimension; use `/execute in <dim> run ...` for another) |
-| `/saplingreplant remove look` | Removes the spot you are looking at |
-| `/saplingreplant clear confirm` | Removes every spot |
-| `/saplingreplant reload` | Re-reads the config |
+| `/lumensaplingreplant add` | Registers the sapling you are looking at |
+| `/lumensaplingreplant add <x y z> [sapling]` | Registers coordinates. The type is read from the block there, or given (`minecraft:oak_sapling`) |
+| `/lumensaplingreplant list [page]` | Lists spots with their status; each line has a clickable `[x]` to remove it |
+| `/lumensaplingreplant remove <number>` | Removes by list number, no aiming needed |
+| `/lumensaplingreplant remove pos <x y z>` | Removes by coordinates (current dimension; use `/execute in <dim> run ...` for another) |
+| `/lumensaplingreplant remove look` | Removes the spot you are looking at |
+| `/lumensaplingreplant clear confirm` | Removes every spot |
+| `/lumensaplingreplant reload` | Re-reads the config |
 
 Spots are saved in the world folder (`lumensaplingreplant.json`). Messages are English or Spanish depending on the player's client language.
 
