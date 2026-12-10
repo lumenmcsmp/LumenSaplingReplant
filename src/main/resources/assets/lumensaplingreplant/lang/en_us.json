@@ -23,5 +23,16 @@
   "lumensaplingreplant.status.no_soil": "no valid soil below",
   "lumensaplingreplant.status.ready": "will replant",
   "lumensaplingreplant.reload.failed": "LumenSaplingReplant: could not read the config (see log), keeping the previous settings",
-  "lumensaplingreplant.reload.ok": "LumenSaplingReplant: check every %1$s ticks, delay %2$s ticks, log scan %3$s blocks"
+  "lumensaplingreplant.reload.ok": "LumenSaplingReplant: check every %1$s ticks, delay %2$s ticks, log scan %3$s blocks",
+  "lumensaplingreplant.menu.title": "Sapling replant",
+  "lumensaplingreplant.menu.remove_hint": "Shift + click to remove",
+  "lumensaplingreplant.menu.prev": "Previous page",
+  "lumensaplingreplant.menu.next": "Next page",
+  "lumensaplingreplant.menu.add": "Add the sapling I am looking at",
+  "lumensaplingreplant.menu.enabled": "Replanting: ON",
+  "lumensaplingreplant.menu.disabled": "Replanting: OFF",
+  "lumensaplingreplant.menu.particles_on": "Particles: ON",
+  "lumensaplingreplant.menu.particles_off": "Particles: OFF",
+  "lumensaplingreplant.menu.reload": "Reload config",
+  "lumensaplingreplant.menu.info": "%s spots, page %s/%s"
 }

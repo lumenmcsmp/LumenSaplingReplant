@@ -10,7 +10,10 @@ Register the coordinates where you planted a sapling. When the tree grows and yo
 - It never touches anything else: a standing sapling, a growing or grown tree, or a block you put there are left alone. The tree grows exactly as in vanilla, the mod only acts once the spot is empty.
 - For a 2x2 tree (dark oak, jungle, giant spruce), register all four saplings.
 
-## Commands (op, permission level 2; `/lumensaplingreplant` is an alias)
+## Menu (no client mod needed)
+`/lumensaplingreplant` (or `gui`) opens a chest window: one item per registered spot (**shift + click removes it**), a button that adds the sapling you are looking at, switches for replanting and particles, reload, and page arrows. Everything below is also there as commands.
+
+## Commands (op, permission level 2)
 | Command | What it does |
 | --- | --- |
 | `/lumensaplingreplant add` | Registers the sapling you are looking at |

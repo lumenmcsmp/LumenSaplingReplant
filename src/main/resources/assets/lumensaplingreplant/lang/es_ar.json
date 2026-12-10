@@ -23,5 +23,16 @@
   "lumensaplingreplant.status.no_soil": "sin tierra válida abajo",
   "lumensaplingreplant.status.ready": "se va a replantar",
   "lumensaplingreplant.reload.failed": "LumenSaplingReplant: no se pudo leer la config (ver log), se mantiene la anterior",
-  "lumensaplingreplant.reload.ok": "LumenSaplingReplant: revisa cada %1$s ticks, demora %2$s ticks, busca troncos %3$s bloques"
+  "lumensaplingreplant.reload.ok": "LumenSaplingReplant: revisa cada %1$s ticks, demora %2$s ticks, busca troncos %3$s bloques",
+  "lumensaplingreplant.menu.title": "Replantado de saplings",
+  "lumensaplingreplant.menu.remove_hint": "Shift + click para quitar",
+  "lumensaplingreplant.menu.prev": "Página anterior",
+  "lumensaplingreplant.menu.next": "Página siguiente",
+  "lumensaplingreplant.menu.add": "Agregar el sapling que miro",
+  "lumensaplingreplant.menu.enabled": "Replantado: ACTIVADO",
+  "lumensaplingreplant.menu.disabled": "Replantado: DESACTIVADO",
+  "lumensaplingreplant.menu.particles_on": "Partículas: SÍ",
+  "lumensaplingreplant.menu.particles_off": "Partículas: NO",
+  "lumensaplingreplant.menu.reload": "Recargar config",
+  "lumensaplingreplant.menu.info": "%s lugares, página %s/%s"
 }

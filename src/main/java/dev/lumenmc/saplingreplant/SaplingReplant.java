@@ -103,7 +103,7 @@ public final class SaplingReplant implements ModInitializer {
         }
     }
 
-    private static ServerLevel level(MinecraftServer server, String dim) {
+    static ServerLevel level(MinecraftServer server, String dim) {
         Identifier id = Identifier.tryParse(dim);
         return id == null ? null : server.getLevel(ResourceKey.create(Registries.DIMENSION, id));
     }
@@ -117,6 +117,16 @@ public final class SaplingReplant implements ModInitializer {
             LOGGER.error("Could not read {}; starting empty (the file is left untouched until the next change)", file, e);
         }
         return new SpotStore();
+    }
+
+    /** Writes the settings in use to the config file (after the menu changed one). */
+    static void saveConfig() {
+        if (configFile == null) return;
+        try {
+            Files.writeString(configFile, config.toJson());
+        } catch (IOException e) {
+            LOGGER.error("Could not save {}", configFile, e);
+        }
     }
 
     public static void save() {
@@ -135,6 +145,8 @@ public final class SaplingReplant implements ModInitializer {
     private static LiteralArgumentBuilder<CommandSourceStack> root(String name) {
         return Commands.literal(name)
                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .executes(ctx -> SaplingMenu.open(ctx.getSource().getPlayerOrException()))
+                .then(Commands.literal("gui").executes(ctx -> SaplingMenu.open(ctx.getSource().getPlayerOrException())))
                 .then(Commands.literal("add")
                         .executes(ctx -> addLooking(ctx.getSource()))
                         .then(Commands.argument("pos", BlockPosArgument.blockPos())
@@ -169,7 +181,7 @@ public final class SaplingReplant implements ModInitializer {
         return src.getLevel().dimension().identifier().toString();
     }
 
-    private static int addLooking(CommandSourceStack src) {
+    static int addLooking(CommandSourceStack src) {
         BlockPos pos = lookedAt(src);
         if (pos == null) {
             src.sendFailure(Lang.msg(src, "lumensaplingreplant.look.none"));
@@ -214,7 +226,7 @@ public final class SaplingReplant implements ModInitializer {
         return removed(src, s, pos.getX(), pos.getY(), pos.getZ());
     }
 
-    private static int removeIndex(CommandSourceStack src, int oneBased) {
+    static int removeIndex(CommandSourceStack src, int oneBased) {
         Spot s = store.removeIndex(oneBased - 1);
         if (s == null) {
             src.sendFailure(Lang.msg(src, "lumensaplingreplant.remove.range", oneBased, store.size()));
@@ -249,7 +261,7 @@ public final class SaplingReplant implements ModInitializer {
         return n;
     }
 
-    private static int reload(CommandSourceStack src) {
+    static int reload(CommandSourceStack src) {
         Config previous = config;
         config = Config.load(configFile, previous);
         if (config == previous) {

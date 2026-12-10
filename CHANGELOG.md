@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+- Chest menu (`/lumensaplingreplant`, no client mod): spots with shift-click removal, add the sapling you look at, replant and particle switches, reload, paging.
+- Command is only `/lumensaplingreplant`.
+
 ## Unreleased
 - Every command now starts with `/lumen` (see the README); the old short names and aliases were removed.
 

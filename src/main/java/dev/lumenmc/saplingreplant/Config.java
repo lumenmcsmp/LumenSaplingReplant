@@ -27,6 +27,10 @@ public final class Config {
     /** Most spots that can be registered. */
     public int maxSpots = 512;
 
+    public String toJson() {
+        return GSON.toJson(this);
+    }
+
     public boolean clamp() {
         boolean changed = false;
         if (checkIntervalTicks < 1) { checkIntervalTicks = 1; changed = true; }
