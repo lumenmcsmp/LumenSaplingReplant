@@ -11,19 +11,19 @@ Register the coordinates where you planted a sapling. When the tree grows and yo
 - For a 2x2 tree (dark oak, jungle, giant spruce), register all four saplings.
 
 ## Menu (no client mod needed)
-`/lumensaplingreplant` (or `gui`) opens a chest window: one item per registered spot (**shift + click removes it**), a button that adds the sapling you are looking at, switches for replanting and particles, reload, and page arrows. Everything below is also there as commands.
+`/lumen sapling` (or `gui`) opens a chest window: one item per registered spot (**shift + click removes it**), a button that adds the sapling you are looking at, switches for replanting and particles, reload, and page arrows. Everything below is also there as commands.
 
 ## Commands (op, permission level 2)
 | Command | What it does |
 | --- | --- |
-| `/lumensaplingreplant add` | Registers the sapling you are looking at |
-| `/lumensaplingreplant add <x y z> [sapling]` | Registers coordinates. The type is read from the block there, or given (`minecraft:oak_sapling`) |
-| `/lumensaplingreplant list [page]` | Lists spots with their status; each line has a clickable `[x]` to remove it |
-| `/lumensaplingreplant remove <number>` | Removes by list number, no aiming needed |
-| `/lumensaplingreplant remove pos <x y z>` | Removes by coordinates (current dimension; use `/execute in <dim> run ...` for another) |
-| `/lumensaplingreplant remove look` | Removes the spot you are looking at |
-| `/lumensaplingreplant clear confirm` | Removes every spot |
-| `/lumensaplingreplant reload` | Re-reads the config |
+| `/lumen sapling add` | Registers the sapling you are looking at |
+| `/lumen sapling add <x y z> [sapling]` | Registers coordinates. The type is read from the block there, or given (`minecraft:oak_sapling`) |
+| `/lumen sapling list [page]` | Lists spots with their status; each line has a clickable `[x]` to remove it |
+| `/lumen sapling remove <number>` | Removes by list number, no aiming needed |
+| `/lumen sapling remove pos <x y z>` | Removes by coordinates (current dimension; use `/execute in <dim> run ...` for another) |
+| `/lumen sapling remove look` | Removes the spot you are looking at |
+| `/lumen sapling clear confirm` | Removes every spot |
+| `/lumen sapling reload` | Re-reads the config |
 
 Spots are saved in the world folder (`lumensaplingreplant.json`). Messages are English or Spanish depending on the player's client language.
 

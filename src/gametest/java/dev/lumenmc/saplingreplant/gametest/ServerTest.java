@@ -103,20 +103,20 @@ public class ServerTest implements ModInitializer {
         }
 
         // --- registering ---------------------------------------------------------------------------------------
-        check(!runs(server, nobody, "lumensaplingreplant list"), "a non-op cannot use the command");
-        check(runs(server, op, "lumensaplingreplant add 4 -60 4 minecraft:spruce_sapling"), "add with coordinates and type");
-        check(!runs(server, op, "lumensaplingreplant add 4 -60 4 minecraft:spruce_sapling"), "adding the same spot twice fails");
-        check(!runs(server, op, "lumensaplingreplant add 7 -60 4"), "add on air without a type fails");
-        check(!runs(server, op, "lumensaplingreplant add 7 -60 4 minecraft:stone"), "a non-sapling type is refused");
+        check(!runs(server, nobody, "lumen sapling list"), "a non-op cannot use the command");
+        check(runs(server, op, "lumen sapling add 4 -60 4 minecraft:spruce_sapling"), "add with coordinates and type");
+        check(!runs(server, op, "lumen sapling add 4 -60 4 minecraft:spruce_sapling"), "adding the same spot twice fails");
+        check(!runs(server, op, "lumen sapling add 7 -60 4"), "add on air without a type fails");
+        check(!runs(server, op, "lumen sapling add 7 -60 4 minecraft:stone"), "a non-sapling type is refused");
         level.setBlock(B, Blocks.OAK_SAPLING.defaultBlockState(), 3);
-        check(runs(server, op, "lumensaplingreplant add 7 -60 4"), "add over a planted sapling reads its type");
+        check(runs(server, op, "lumen sapling add 7 -60 4"), "add over a planted sapling reads its type");
         check(SaplingReplant.store().find(OW, 7, -60, 4).sapling.equals("minecraft:oak_sapling"), "type taken from the block");
-        check(runs(server, op, "lumensaplingreplant add 10 -60 4 minecraft:birch_sapling"), "third spot");
-        check(runs(server, op, "lumensaplingreplant add 4 -40 12 minecraft:oak_sapling"), "spot over thin air (no soil)");
-        check(runs(server, op, "lumensaplingreplant add 1000 -60 1000 minecraft:oak_sapling"), "spot in an unloaded chunk");
+        check(runs(server, op, "lumen sapling add 10 -60 4 minecraft:birch_sapling"), "third spot");
+        check(runs(server, op, "lumen sapling add 4 -40 12 minecraft:oak_sapling"), "spot over thin air (no soil)");
+        check(runs(server, op, "lumen sapling add 1000 -60 1000 minecraft:oak_sapling"), "spot in an unloaded chunk");
         SaplingReplant.store().add(new Spot("nope:missing", 0, 0, 0, "minecraft:oak_sapling"));
         check(SaplingReplant.store().size() == 6, "six spots registered");
-        check(runs(server, op, "lumensaplingreplant list"), "list works");
+        check(runs(server, op, "lumen sapling list"), "list works");
         check(Files.exists(dataFile), "data file written on change");
         try {
             check(SpotStore.fromJson(Files.readString(dataFile)).size() == 5, "data file round-trips (the injected unknown-dimension spot is not saved yet)");
@@ -169,18 +169,18 @@ public class ServerTest implements ModInitializer {
 
         // --- list management without aiming ---------------------------------------------------------------------
         at(117, () -> {
-            check(runs(server, op, "lumensaplingreplant remove pos 4 -60 4"), "remove by coordinates");
-            check(!runs(server, op, "lumensaplingreplant remove pos 4 -60 4"), "removing it again fails");
+            check(runs(server, op, "lumen sapling remove pos 4 -60 4"), "remove by coordinates");
+            check(!runs(server, op, "lumen sapling remove pos 4 -60 4"), "removing it again fails");
             check(SaplingReplant.store().find(OW, 4, -60, 4) == null, "spot is gone");
-            check(!runs(server, op, "lumensaplingreplant remove 99"), "index out of range fails");
+            check(!runs(server, op, "lumen sapling remove 99"), "index out of range fails");
             Spot first = SaplingReplant.store().get(0);
-            check(runs(server, op, "lumensaplingreplant remove 1"), "remove by list number");
+            check(runs(server, op, "lumen sapling remove 1"), "remove by list number");
             check(SaplingReplant.store().find(first.dim, first.x, first.y, first.z) == null, "list number 1 was that spot");
-            check(!runs(server, op, "lumensaplingreplant clear"), "clear without confirm refuses");
+            check(!runs(server, op, "lumen sapling clear"), "clear without confirm refuses");
             check(SaplingReplant.store().size() == 4, "four spots left");
-            check(runs(server, op, "lumensaplingreplant clear confirm"), "clear confirm");
+            check(runs(server, op, "lumen sapling clear confirm"), "clear confirm");
             check(SaplingReplant.store().size() == 0, "list empty");
-            check(runs(server, op, "lumensaplingreplant list"), "empty list does not crash");
+            check(runs(server, op, "lumen sapling list"), "empty list does not crash");
             try {
                 check(SpotStore.fromJson(Files.readString(dataFile)).size() == 0, "data file updated after clear");
             } catch (Exception e) {
@@ -189,7 +189,7 @@ public class ServerTest implements ModInitializer {
         });
         // Disabled: nothing happens.
         at(118, () -> {
-            check(runs(server, op, "lumensaplingreplant add 4 -60 4 minecraft:acacia_sapling"), "re-add");
+            check(runs(server, op, "lumen sapling add 4 -60 4 minecraft:acacia_sapling"), "re-add");
             Config off = new Config();
             off.enabled = false;
             off.checkIntervalTicks = 2;

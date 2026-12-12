@@ -46,7 +46,9 @@ import java.nio.file.StandardCopyOption;
  */
 public final class SaplingReplant implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("lumensaplingreplant");
-    private static final String CMD = "lumensaplingreplant";
+    /** The command as players type it (used in messages). */
+    private static final String CMD = "lumen sapling";
+    private static final String AREA = "sapling";
     private static final int PAGE = 8;
     private static final double REACH = 6.0;
 
@@ -84,7 +86,7 @@ public final class SaplingReplant implements ModInitializer {
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> save());
         ServerTickEvents.END_SERVER_TICK.register(SaplingReplant::tick);
         CommandRegistrationCallback.EVENT.register((dispatcher, ctx, selection) -> {
-            dispatcher.register(root(CMD));
+            dispatcher.register(Commands.literal("lumen").then(root(AREA)));
         });
     }
 
